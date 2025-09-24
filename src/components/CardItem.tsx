@@ -12,6 +12,7 @@ import {
   View,
 } from "react-native";
 import { ClipboardIcon } from "react-native-heroicons/outline";
+import Toast from "react-native-toast-message";
 
 const { width, height } = Dimensions.get("window");
 
@@ -48,6 +49,10 @@ const CardItem: React.FC<Card> = ({
 
   const copyToClipboard = async (text: string | number) => {
     await Clipboard.setStringAsync(String(text));
+    Toast.show({
+      type: "success",
+      text1: "Copied to clipboard!",
+    });
   };
 
   return (
@@ -63,6 +68,7 @@ const CardItem: React.FC<Card> = ({
             marginRight: 10,
             overflow: "hidden",
           }}
+          pointerEvents={!flipped ? "auto" : "none"}
         >
           <LinearGradient
             colors={gradientColors}
@@ -71,7 +77,7 @@ const CardItem: React.FC<Card> = ({
             style={{ flex: 1, padding: 16, justifyContent: "space-between" }}
           >
             <View className="flex-row justify-between items-start">
-              <Text className="text-lg font-sans" style={{ color: textColor }}>
+              <Text className="text-lg" style={{ color: textColor }}>
                 Card ** {cardNumber.slice(-4)}
               </Text>
               <Image
@@ -110,6 +116,7 @@ const CardItem: React.FC<Card> = ({
             backfaceVisibility: "hidden",
             overflow: "hidden",
           }}
+          pointerEvents={flipped ? "auto" : "none"}
         >
           <LinearGradient
             colors={gradientColors}
@@ -118,7 +125,7 @@ const CardItem: React.FC<Card> = ({
             style={{ flex: 1, padding: 16, justifyContent: "space-between" }}
           >
             <View className="flex-row justify-between items-start">
-              <Text className="text-lg font-sans" style={{ color: textColor }}>
+              <Text className="text-lg" style={{ color: textColor }}>
                 Card ** {cardNumber.slice(-4)}
               </Text>
               <Image

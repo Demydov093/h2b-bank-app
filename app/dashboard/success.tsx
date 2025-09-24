@@ -17,7 +17,10 @@ const SuccessScreen: React.FC = () => {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white py-1">
+    <SafeAreaView
+      edges={["bottom", "left", "right"]}
+      className="flex-1 bg-white py-1"
+    >
       <StatusBar style="dark" backgroundColor="white" />
       <View className="flex-1 justify-center items-center px-4">
         <View

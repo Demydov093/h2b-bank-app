@@ -10,7 +10,7 @@ const TransactionItem: React.FC<Transaction> = ({
   category,
 }) => {
   return (
-    <View className="p-4 bg-white flex-row items-center rounded-lg shadow-sm">
+    <View className="p-4 bg-white flex-row items-center">
       <View
         className="rounded-full p-2 justify-center items-center mr-4"
         style={{

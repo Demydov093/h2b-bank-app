@@ -1,6 +1,12 @@
 import { useRouter } from "expo-router";
 import React, { useMemo, useState } from "react";
-import { KeyboardAvoidingView, Platform, View } from "react-native";
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import Button from "@/src/components/Button";
@@ -30,6 +36,7 @@ const TransferScreen: React.FC = () => {
   const [openCurrency, setOpenCurrency] = useState<boolean>(false);
   const [selectedCard, setSelectedCard] = useState<string>(cardsData[0].id);
   const [loading, setLoading] = useState<boolean>(false);
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
 
   const items: DropdownItem[] = useMemo(
     () =>
@@ -59,14 +66,35 @@ const TransferScreen: React.FC = () => {
     }, 3000);
   };
 
+  React.useEffect(() => {
+    const showSubscription = Keyboard.addListener("keyboardDidShow", (e) => {
+      setKeyboardHeight(e.endCoordinates.height);
+    });
+    const hideSubscription = Keyboard.addListener("keyboardDidHide", () => {
+      setKeyboardHeight(0);
+    });
+
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
+
   return (
-    <SafeAreaView className="flex-1 bg-white py-1">
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: "white",
+        paddingTop: Platform.OS === "ios" ? 0 : 30,
+      }}
+      edges={["bottom", "left", "right"]}
+    >
       <StatusBar style="dark" backgroundColor="white" />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={{ flex: 1 }}
       >
-        <View className="flex-1 px-2">
+        <View style={{ flex: 1, paddingHorizontal: 8 }}>
           <Header loading={loading} onBack={() => router.back()} />
 
           <AmountInput
@@ -87,7 +115,13 @@ const TransferScreen: React.FC = () => {
             loading={loading}
           />
 
-          <View className="mt-auto w-full">
+          {/* Sticky button */}
+          <View
+            style={[
+              styles.stickyButton,
+              { bottom: keyboardHeight > 0 && Platform.OS === "ios" ? 60 : 12 },
+            ]}
+          >
             <Button
               text={loading ? "" : "Deposit"}
               height={48}
@@ -102,5 +136,13 @@ const TransferScreen: React.FC = () => {
     </SafeAreaView>
   );
 };
+
+const styles = StyleSheet.create({
+  stickyButton: {
+    position: "absolute",
+    left: 8,
+    right: 8,
+  },
+});
 
 export default TransferScreen;

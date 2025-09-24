@@ -1,4 +1,6 @@
+import { StatusBar } from "expo-status-bar";
 import React, { useState } from "react";
+import { Platform } from "react-native";
 import {
   SafeAreaView,
   useSafeAreaInsets,
@@ -9,7 +11,6 @@ import Header from "../../../src/sections/dashboard/_Header";
 import Transactions from "../../../src/sections/dashboard/_Transactions";
 
 import { cardsData, transactionsData } from "@/utils";
-import { StatusBar } from "expo-status-bar";
 import "../../../global.css";
 
 const HomeScreen = () => {
@@ -19,7 +20,11 @@ const HomeScreen = () => {
 
   return (
     <SafeAreaView
-      style={{ flex: 1, backgroundColor: "white", paddingTop: insets.top }}
+      style={{
+        flex: 1,
+        backgroundColor: "white",
+        paddingTop: Platform.OS === "ios" ? -20 : 30,
+      }}
     >
       <StatusBar style="dark" />
       <Header />

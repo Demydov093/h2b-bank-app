@@ -1,32 +1,15 @@
-import { useFonts } from "expo-font";
 import { Tabs } from "expo-router";
-import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import React, { useCallback } from "react";
-import { View } from "react-native";
+import React from "react";
 import { HomeIcon, UserPlusIcon } from "react-native-heroicons/outline";
+import Toast from "react-native-toast-message"; // 👈 import Toast
 import "../../global.css";
 
-SplashScreen.preventAutoHideAsync();
-
 const RootLayout: React.FC = () => {
-  const [fontLoaded] = useFonts({
-    Inter: require("../../assets/fonts/Inter-VariableFont_opsz,wght.ttf"),
-  });
-
-  const onLayoutRootView = useCallback(async () => {
-    if (fontLoaded) {
-      await SplashScreen.hideAsync();
-    }
-  }, [fontLoaded]);
-
-  if (!fontLoaded) {
-    return null;
-  }
-
   return (
-    <View style={{ flex: 1 }} onLayout={onLayoutRootView}>
+    <>
       <StatusBar style="dark" />
+
       <Tabs
         screenOptions={{
           headerShown: false,
@@ -57,7 +40,9 @@ const RootLayout: React.FC = () => {
           }}
         />
       </Tabs>
-    </View>
+
+      <Toast />
+    </>
   );
 };
 

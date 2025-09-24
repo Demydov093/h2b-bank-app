@@ -30,7 +30,7 @@ const AmountInput: React.FC<AmountInputProps> = ({
   );
 
   return (
-    <View className="flex-row items-center justify-center my-16">
+    <View className="flex-row items-center justify-center mt-20 mb-16">
       <View className="flex-row items-center">
         <TextInput
           value={amount}
