@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+    /* Make Inter the default font for all text */
+    body,
+    p,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    span {
+        font-family: 'Inter-VariableFont_opsz,wght', sans-serif;
+    }
+}
